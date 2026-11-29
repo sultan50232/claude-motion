@@ -55,10 +55,10 @@ const BUILD = {
     s.scene.environment = env;
     const cam = glide(
       [
-        {pos: [560, 360, 700], look: [0, 40, 60]},
-        {pos: [180, 210, 360], look: [0, 10, 10]},
-        {pos: [-40, 120, 210], look: [0, 6, 0]},
-        {pos: [-150, 70, 120], look: [0, 6, 0]},
+        {pos: [430, 560, 560], look: [0, 20, 40]},
+        {pos: [200, 300, 330], look: [0, 10, 10]},
+        {pos: [-60, 175, 205], look: [0, 6, 0]},
+        {pos: [-165, 120, 120], look: [0, 6, 0]},
       ],
       1,
     );
@@ -672,13 +672,11 @@ const BUILD = {
     const h = haram();
     s.scene.add(h.group);
     // warm floodlight on the mataf
-    const spot = new THREE.PointLight('#ffe2b0', 900, 200, 1.8);
+    const spot = new THREE.PointLight('#ffe2b0', 500, 120, 1.8);
     spot.position.set(0, 90, 0);
-    s.scene.add(spot);
     const fl = new THREE.PointLight('#fff0d0', 300, 160, 1.8);
     fl.position.set(80, 60, 80);
-    s.scene.add(fl);
-    const ct = new THREE.PointLight('#d6ffd8', 30000, 400, 1.4);
+    const ct = new THREE.PointLight('#d6ffd8', 2500, 300, 1.6);
     ct.position.set(40, 300, 230);
     s.scene.add(ct);
     const cam = glide(

@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {runSim} from '../kit/runtime.js';
 import {createStage} from '../kit/stage3d.js';
 import {clamp01, easeInOutCubic, easeOutBack, easeOutCubic, hash, keyed, lerp, prog, rng, smooth} from '../kit/util.js';
@@ -93,7 +97,16 @@ runSim(DEFAULTS, async ({cfg, canvas, capture}) => {
   });
   const {scene, camera, renderer} = st;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  // soft image-based fill, ambient occlusion in the corners, shallow depth of field
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const gtao = new GTAOPass(scene, camera, 540, 960);
+  gtao.updateGtaoMaterial({radius: 0.6, distanceExponent: 1.5, thickness: 1.2, scale: 1.4, samples: 12});
+  gtao.blendIntensity = 1;
+  st.composer.insertPass(gtao, 1);
+  const bokeh = new BokehPass(scene, camera, {focus: 5, aperture: 0.0016, maxblur: 0.008});
+  st.composer.insertPass(bokeh, 2);
   const R = rng(cfg.seed);
 
   // ---------- textures (greyscale; colour comes from the material) ----------
@@ -151,14 +164,17 @@ runSim(DEFAULTS, async ({cfg, canvas, capture}) => {
 
   // Box with UVs scaled to its size so textures tile at a constant density.
   const box = (w, h, d, tile = 1.6) => {
-    const geo = new THREE.BoxGeometry(w, h, d);
+    // soft bevels catch the light like a toy model; UVs scaled by face axis
+    const r = Math.min(0.08, Math.min(w, h, d) * 0.22);
+    const geo = new RoundedBoxGeometry(w, h, d, 2, r);
     const uv = geo.attributes.uv;
-    const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-    for (let f = 0; f < 6; f++)
-      for (let k = 0; k < 4; k++) {
-        const i = f * 4 + k;
-        uv.setXY(i, (uv.getX(i) * dims[f][0]) / tile, (uv.getY(i) * dims[f][1]) / tile);
-      }
+    const n = geo.attributes.normal;
+    for (let i = 0; i < uv.count; i++) {
+      const ax = [Math.abs(n.getX(i)), Math.abs(n.getY(i)), Math.abs(n.getZ(i))];
+      const a = ax.indexOf(Math.max(...ax));
+      const [du, dv] = a === 0 ? [d, h] : a === 1 ? [w, d] : [w, h];
+      uv.setXY(i, (uv.getX(i) * du) / tile, (uv.getY(i) * dv) / tile);
+    }
     return geo;
   };
 
@@ -397,7 +413,9 @@ runSim(DEFAULTS, async ({cfg, canvas, capture}) => {
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, {left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120});
-  sun.shadow.bias = -0.0004;
+  sun.shadow.radius = 7;
+  sun.shadow.blurSamples = 16;
+  sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.03;
   sun.target.position.set(0, 0, -10);
   scene.add(sun, sun.target);
@@ -629,6 +647,9 @@ runSim(DEFAULTS, async ({cfg, canvas, capture}) => {
       headG.rotation.x = -Math.atan2(cp[1] - 1.5, Math.max(1, cp[2] - h.z)) * 0.35;
       headG.rotation.z = Math.sin(t * 1.1) * 0.03;
 
+      scene.environmentIntensity = lerp(0.55, 0.3, lk);
+      bokeh.uniforms.focus.value = camera.position.distanceTo(new THREE.Vector3(0, 1.2, h.z));
+      bokeh.uniforms.aperture.value = lerp(0.0004, 0.0016, fk);
       st.render();
 
       // ----- overlay -----

@@ -1,0 +1,35 @@
+.h-ov { position: absolute; left: 0; top: 0; width: 1080px; transform-origin: 0 0; pointer-events: none; z-index: 6; color: #fff; overflow: hidden; }
+.h-warm { position: absolute; inset: 0; background: linear-gradient(180deg, #ff9a3d 0%, #ffcf96 55%, #ff8a3d 100%); mix-blend-mode: soft-light; }
+.h-vig { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,10,0,0.55) 100%); }
+.h-grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: overlay; }
+.h-code { position: absolute; inset: 0; }
+.h-panel { position: absolute; left: 0; top: 0; min-width: 520px; padding: 0 0 14px; border-radius: 14px; background: rgba(17,27,48,0.92); border: 2px solid rgba(120,160,255,0.35); box-shadow: 0 18px 40px rgba(0,0,0,0.35); opacity: 0; direction: ltr; }
+.h-ph { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.h-ph i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.h-ph i:nth-child(2) { background: #febc2e; } .h-ph i:nth-child(3) { background: #28c840; }
+.h-ph b { margin-left: 10px; font: 600 24px 'JetBrains Mono', monospace; color: rgba(255,255,255,0.7); }
+.h-panel pre { margin: 12px 18px 0; font: 600 26px/1.45 'JetBrains Mono', monospace; color: #cfe1ff; white-space: pre; min-height: 60px; }
+.h-badge { position: absolute; right: 54px; top: 150px; padding: 18px 26px 16px; border-radius: 22px; background: rgba(20,33,61,0.9); border: 2px solid rgba(242,182,50,0.55); direction: rtl; opacity: 0; box-shadow: 0 14px 34px rgba(0,0,0,0.3); }
+.h-bt { display: flex; align-items: center; gap: 16px; font: 700 26px Cairo, sans-serif; color: rgba(255,255,255,0.75); }
+.h-pips { display: flex; gap: 6px; direction: rtl; }
+.h-pips i { width: 16px; height: 16px; border-radius: 4px; background: rgba(255,255,255,0.18); }
+.h-pips i.on { background: #f2b632; }
+.h-bname { font: 900 64px/1.15 Cairo, sans-serif; color: #fff; margin-top: 2px; }
+.h-ring { position: absolute; left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; border: 6px solid #ff4d4d; box-shadow: 0 0 24px rgba(255,77,77,0.6); opacity: 0; }
+.h-ring.fixed { border-color: #3ddc84; box-shadow: 0 0 24px rgba(61,220,132,0.6); }
+.h-review { position: absolute; left: 44px; top: 150px; width: 600px; padding: 26px 34px 20px; border-radius: 26px; background: rgba(20,33,61,0.92); border: 2px solid rgba(255,255,255,0.14); direction: rtl; opacity: 0; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+.h-rt { font: 900 40px Cairo, sans-serif; margin-bottom: 10px; color: #f2b632; }
+.h-row { display: flex; align-items: center; gap: 16px; font: 700 31px/1.75 Cairo, sans-serif; color: rgba(255,255,255,0.5); }
+.h-row i { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 3px solid rgba(255,255,255,0.3); font: 900 28px/38px Inter, sans-serif; font-style: normal; text-align: center; }
+.h-row.ok { color: #fff; } .h-row.ok i { background: #3ddc84; border-color: #3ddc84; color: #0d2b18; }
+.h-row.bad { color: #ffb3b3; } .h-row.bad i { background: #ff4d4d; border-color: #ff4d4d; color: #fff; }
+.h-cap { position: absolute; left: 0; right: 0; top: 1470px; display: flex; justify-content: center; direction: rtl; }
+.h-cap span { font: 900 112px/1.2 Cairo, sans-serif; color: #fff; -webkit-text-stroke: 14px #10141f; paint-order: stroke fill; text-shadow: 0 8px 26px rgba(0,0,0,0.45); white-space: nowrap; }
+.h-cap span.hi { color: #f2b632; }
+.h-cmt { position: absolute; left: 60px; right: 60px; bottom: 120px; display: flex; gap: 18px; direction: rtl; opacity: 0; }
+.h-cin { flex: 1; display: flex; align-items: center; height: 104px; padding: 0 34px; border-radius: 52px; background: rgba(18,18,22,0.92); border: 2px solid rgba(255,255,255,0.18); font: 700 44px Cairo, sans-serif; }
+.h-ctx.empty { color: rgba(255,255,255,0.4); }
+.h-caret { width: 4px; height: 50px; margin-right: 6px; background: #f2b632; }
+.h-send { flex: none; height: 104px; padding: 0 40px; border-radius: 52px; background: rgba(255,255,255,0.16); font: 900 40px/104px Cairo, sans-serif; color: rgba(255,255,255,0.6); }
+.h-send.on { background: #f2b632; color: #1a1200; }
+.h-wm { position: absolute; left: 40px; bottom: 40px; font: 600 24px 'JetBrains Mono', monospace; color: rgba(255,255,255,0.6); }

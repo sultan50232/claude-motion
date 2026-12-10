@@ -49,6 +49,15 @@ for (const name of names) {
   });
   const js = res.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
   const css = fs.existsSync(path.join(dir, 'style.css')) ? fs.readFileSync(path.join(dir, 'style.css'), 'utf8') : '';
+  // Optional sims/<name>/fonts.json: [[family, weight, path under node_modules, unicode-range?], ...]
+  const extraFonts = fs.existsSync(path.join(dir, 'fonts.json'))
+    ? JSON.parse(fs.readFileSync(path.join(dir, 'fonts.json'), 'utf8'))
+        .map(([family, weight, file, range]) => {
+          const b64 = fs.readFileSync(path.join(ROOT, 'node_modules', file)).toString('base64');
+          return `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;font-display:block;src:url(data:font/woff2;base64,${b64}) format('woff2');${range ? `unicode-range:${range};` : ''}}`;
+        })
+        .join('\n')
+    : '';
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -57,6 +66,7 @@ for (const name of names) {
 <title>${name}</title>
 <style>
 ${FONTS}
+${extraFonts}
 ${KIT_CSS}
 ${css}
 </style>

@@ -1,0 +1,6 @@
+[
+  ["Cairo", 700, "@fontsource/cairo/files/cairo-arabic-700-normal.woff2", "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC"],
+  ["Cairo", 900, "@fontsource/cairo/files/cairo-arabic-900-normal.woff2", "U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC"],
+  ["Cairo", 700, "@fontsource/cairo/files/cairo-latin-700-normal.woff2", "U+0000-00FF,U+2000-206F,U+20AC"],
+  ["Cairo", 900, "@fontsource/cairo/files/cairo-latin-900-normal.woff2", "U+0000-00FF,U+2000-206F,U+20AC"]
+]
